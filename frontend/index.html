@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhishShield | Enterprise AI SOC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">PS</div>
+      <div class="brand-text">
+        <b>PHISHSHIELD</b>
+        <small>AI SOC 3.0</small>
+      </div>
+    </div>
+
+    <nav id="nav" class="nav-scroll">
+      <div class="nav-group">COMMAND</div>
+      <button class="nav active" data-page="dashboard"><span class="ico">▦</span><span class="lbl">Security Overview</span></button>
+      <button class="nav" data-page="analytics"><span class="ico">◩</span><span class="lbl">Security Analytics</span></button>
+
+      <div class="nav-group">DETECTION</div>
+      <button class="nav" data-page="ingest"><span class="ico">⇧</span><span class="lbl">Threat Detection</span></button>
+      <button class="nav" data-page="email"><span class="ico">✉</span><span class="lbl">Email Analysis</span></button>
+      <button class="nav" data-page="qr"><span class="ico">▣</span><span class="lbl">QR Threat Analysis</span></button>
+      <button class="nav" data-page="url"><span class="ico">⌘</span><span class="lbl">URL Investigation</span></button>
+      <button class="nav" data-page="anomalies"><span class="ico">⌁</span><span class="lbl">Auth Anomalies</span></button>
+
+      <div class="nav-group">RESPONSE</div>
+      <button class="nav" data-page="incidents"><span class="ico">◎</span><span class="lbl">Incidents & Alerts</span><em id="incCount">0</em></button>
+      <button class="nav" data-page="cases"><span class="ico">▤</span><span class="lbl">SOC Cases</span></button>
+      <button class="nav" data-page="graph"><span class="ico">☍</span><span class="lbl">Attack Graph</span></button>
+      <button class="nav" data-page="soar"><span class="ico">⚡</span><span class="lbl">SOAR Automation</span></button>
+
+      <div class="nav-group">INTELLIGENCE</div>
+      <button class="nav" data-page="ti"><span class="ico">◈</span><span class="lbl">Threat Intel</span></button>
+      <button class="nav" data-page="evidence"><span class="ico">⛨</span><span class="lbl">Digital Forensics</span></button>
+      <button class="nav" data-page="lists"><span class="ico">⊘</span><span class="lbl">IOC Management</span></button>
+      <button class="nav" data-page="metrics"><span class="ico">▥</span><span class="lbl">Model Performance</span></button>
+
+      <div class="nav-group">ADMIN</div>
+      <button class="nav" data-page="users"><span class="ico">♙</span><span class="lbl">Analyst Management</span></button>
+      <button class="nav" data-page="audit"><span class="ico">☰</span><span class="lbl">Audit Logs</span></button>
+      <button class="nav" data-page="settings"><span class="ico">⚙</span><span class="lbl">Settings & Plugins</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="safety">
+        <i></i>
+        <div class="safety-text">
+          <b>INERT SAFETY MODE</b>
+          <small>Zero live URL fetching</small>
+        </div>
+      </div>
+      <button class="btn primary full" id="runDemo">▶ Run FZ-1 Demo</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="collapseBtn" title="Toggle sidebar">☰</button>
+        <div>
+          <div class="crumb">PHISHSHIELD 3.0 / <b id="crumb">SECURITY OVERVIEW</b></div>
+          <h2 id="pageTitle">Security Overview</h2>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <input type="search" id="globalSearch" placeholder="Search incidents, cases, IOCs, SHA-256…" autocomplete="off" />
+          <div id="searchResults" class="dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="status-pill" id="apiStatus"><i></i><span>API</span></span>
+        <button class="icon-btn notif-btn" id="notifBtn" title="Notifications">
+          🔔<span class="badge hidden" id="notifBadge">0</span>
+        </button>
+        <div id="notifPanel" class="dropdown notif-panel hidden"></div>
+        <button class="icon-btn" id="themeToggle" title="Toggle dark/light theme">☼</button>
+        <button class="user-btn" id="userBtn">
+          <span class="avatar" id="userAvatar">?</span>
+          <span class="user-meta"><b id="userName">Sign In</b><small id="userRole">GUEST</small></span>
+        </button>
+      </div>
+    </header>
+
+    <section id="content" class="content">
+      <div class="loading">Initializing PhishShield 3.0 telemetry…</div>
+    </section>
+
+    <footer class="footer">
+      PHISHSHIELD 3.0 <span>·</span> Enterprise AI Security Operations Center <span>·</span> Strictly Offline / Inert URL Analysis
+    </footer>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>PhishShield 3.0 Sign In</h3>
+        <button class="icon-btn" id="closeAuth">✕</button>
+      </div>
+      <div id="authBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

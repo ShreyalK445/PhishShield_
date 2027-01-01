@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PhishShield | Project Report</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Inter, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.5;
+      font-size: 10.5pt;
+      margin: 0;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0B1120 0%, #172235 100%);
+      color: #f8fafc;
+      padding: 28px 30px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .cover .tag {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid #14B8A6;
+      color: #5eead4;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .cover h1 { margin: 12px 0 6px; font-size: 24pt; letter-spacing: -0.02em; }
+    .cover p { margin: 0; color: #cbd5e1; font-size: 11pt; }
+    .cover .meta {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 9pt;
+      color: #94a3b8;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: 13.5pt;
+      color: #0B1120;
+      border-bottom: 2px solid #3B82F6;
+      padding-bottom: 4px;
+      margin: 22px 0 10px;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 10.5pt; color: #1e293b; margin: 12px 0 6px; }
+    p { margin: 6px 0 10px; color: #334155; }
+    ul, ol { margin: 6px 0 12px 18px; padding: 0; color: #334155; }
+    li { margin-bottom: 4px; }
+    .callout {
+      background: #f0f9ff;
+      border-left: 4px solid #3B82F6;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 9.8pt;
+    }
+    .callout.green {
+      background: #ecfdf5;
+      border-left-color: #10B981;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 9.3pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #101827;
+      color: #f8fafc;
+      text-align: left;
+      padding: 7px 10px;
+      font-weight: 600;
+    }
+    td {
+      border-bottom: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      color: #334155;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code {
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0B1120;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-family: Consolas, 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+      margin: 8px 0 12px;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; page-break-inside: avoid; }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .box b { color: #0f172a; display: block; margin-bottom: 4px; }
+    .arch {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      margin: 10px 0 14px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <span class="tag">Project Report &bull; Version 3.0</span>
+    <h1>PhishShield</h1>
+    <p>An offline-safe, AI-powered Security Operations Center (SOC) that detects phishing messages, malicious QR codes (quishing), suspicious URLs, and login anomalies &mdash; uniting them into one clear incident.</p>
+    <div class="meta">
+      <span>Stack: FastAPI &bull; SQLite &bull; scikit-learn &bull; OpenCV &bull; Web SOC UI &bull; Flutter</span>
+      <span>Safety: Inert Mode (Zero Live URL Fetching)</span>
+      <span>Tests: 19 / 19 Passing</span>
+    </div>
+  </div>
+
+  <h2>1. What Problem Does This Project Solve?</h2>
+  <p>Modern cyberattacks rarely happen through a single channel. An attacker often combines several steps in one campaign:</p>
+  <ol>
+    <li>Sends an urgent email or SMS (in English, Hindi, or Marathi) asking a user to verify their password or KYC.</li>
+    <li>Hides the malicious link inside a <strong>QR code</strong> (<em>quishing</em>) to bypass standard email text filters.</li>
+    <li>Uses a shortened or lookalike domain (e.g., <code>paypa1.com</code>) to trick the victim.</li>
+    <li>Logs in with stolen credentials from another city or country minutes later (<strong>impossible travel</strong>).</li>
+  </ol>
+  <div class="callout">
+    <strong>Why PhishShield matters:</strong> Instead of forcing analysts to check disconnected tools, this platform analyzes all of those signals together, explains <em>why</em> the AI flagged them, and links them into <strong>one unified, actionable incident</strong>.
+  </div>
+
+  <h2>2. Core Safety Principle (Inert Safety Mode)</h2>
+  <div class="callout green">
+    <strong>Hard Safety Guarantee:</strong> <code>ALLOW_LIVE_NETWORK_FETCH = False</code>
+    <ul>
+      <li>Suspicious URLs are <strong>never</strong> opened, visited, or resolved over live DNS/HTTP.</li>
+      <li>Shortened URLs are expanded only using a local offline JSON map (<code>backend/fixtures/redirect_map.json</code>).</li>
+      <li>QR codes are decoded strictly offline from image bytes using OpenCV / <code>pyzbar</code>.</li>
+      <li>Landing-page previews are static, network-disabled heuristic cards.</li>
+    </ul>
+  </div>
+
+  <h2>3. System Architecture</h2>
+  <div class="arch">
+    <svg viewBox="0 0 760 170" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#3B82F6" />
+        </marker>
+      </defs>
+      <rect x="10" y="55" width="120" height="60" rx="8" fill="#101827"/>
+      <text x="70" y="80" fill="#5eead4" font-size="10" font-weight="700" text-anchor="middle">INPUTS</text>
+      <text x="70" y="96" fill="#e2e8f0" font-size="9" text-anchor="middle">Email / SMS / QR / Logs</text>
+
+      <line x1="130" y1="85" x2="165" y2="85" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="168" y="15" width="160" height="42" rx="8" fill="#172235"/>
+      <text x="248" y="34" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">3-Model AI Ensemble</text>
+      <text x="248" y="48" fill="#94a3b8" font-size="8.5" text-anchor="middle">URL MLP &bull; QR 4-Class &bull; NLP</text>
+
+      <rect x="168" y="65" width="160" height="40" rx="8" fill="#172235"/>
+      <text x="248" y="83" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Offline QR Decoder</text>
+      <text x="248" y="96" fill="#94a3b8" font-size="8.5" text-anchor="middle">OpenCV / pyzbar</text>
+
+      <rect x="168" y="113" width="160" height="42" rx="8" fill="#172235"/>
+      <text x="248" y="132" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Auth Anomaly Engine</text>
+      <text x="248" y="146" fill="#94a3b8" font-size="8.5" text-anchor="middle">Isolation Forest &bull; Travel</text>
+
+      <line x1="328" y1="36" x2="370" y2="75" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="328" y1="85" x2="370" y2="85" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="328" y1="134" x2="370" y2="95" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="373" y="45" width="135" height="80" rx="8" fill="#1d4ed8"/>
+      <text x="440" y="75" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Correlation &amp;</text>
+      <text x="440" y="90" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Kill-Chain Engine</text>
+      <text x="440" y="108" fill="#dbeafe" font-size="8.5" text-anchor="middle">Incidents &bull; SOAR &bull; Cases</text>
+
+      <line x1="508" y1="85" x2="540" y2="85" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="543" y="30" width="95" height="110" rx="8" fill="#0f766e"/>
+      <text x="590" y="73" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">SQLite DB</text>
+      <text x="590" y="90" fill="#ccfbf1" font-size="8.5" text-anchor="middle">+ Evidence</text>
+      <text x="590" y="103" fill="#ccfbf1" font-size="8.5" text-anchor="middle">Vault (SHA-256)</text>
+
+      <line x1="638" y1="85" x2="665" y2="85" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="668" y="45" width="82" height="80" rx="8" fill="#101827"/>
+      <text x="709" y="78" fill="#5eead4" font-size="10" font-weight="700" text-anchor="middle">SOC UI</text>
+      <text x="709" y="94" fill="#e2e8f0" font-size="8.5" text-anchor="middle">Web Dashboard</text>
+      <text x="709" y="107" fill="#e2e8f0" font-size="8.5" text-anchor="middle">&amp; Flutter App</text>
+    </svg>
+  </div>
+
+  <table>
+    <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>Backend API</td><td>FastAPI + SQLAlchemy (Python 3.11)</td><td>Detection pipelines, RBAC auth, SOAR, analytics, SSE live stream</td></tr>
+      <tr><td>Database</td><td>SQLite (<code>data/firewall_zero.db</code>)</td><td>Messages, URLs, QR scans, incidents, cases, TI, evidence, audit trail</td></tr>
+      <tr><td>AI / ML</td><td>scikit-learn, NumPy, pandas, OpenCV, pyzbar</td><td>3 phishing/quishing models + Isolation Forest log anomalies</td></tr>
+      <tr><td>Web Frontend</td><td>HTML / CSS / JS (Inter &amp; JetBrains Mono)</td><td>Enterprise dark/light SOC dashboard (<code>http://127.0.0.1:5500</code>)</td></tr>
+      <tr><td>Mobile / Desktop</td><td>Flutter 3.x / Dart 3 (<code>flutter_app/</code>)</td><td>Cross-platform SOC companion application</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Integrated AI/ML Detection Models</h2>
+  <table>
+    <thead><tr><th>Model</th><th>Artifact</th><th>Purpose</th><th>Drop-in Upgrade Slot</th></tr></thead>
+    <tbody>
+      <tr><td>Model 1: Binary URL MLP</td><td><code>model1_url_mlp.joblib</code></td><td>16 lexical URL features (<code>32&rarr;16&rarr;8&rarr;1</code>) predicting benign vs. malicious</td><td><code>url.h5</code> (Keras)</td></tr>
+      <tr><td>Model 2: 4-Class QR/URL MLP</td><td><code>model2_qr_4class_mlp.joblib</code></td><td>19 features classifying <code>benign</code>, <code>defacement</code>, <code>phishing</code>, <code>malware</code></td><td><code>qr_url_mlp.keras</code></td></tr>
+      <tr><td>Model 3: Multilingual NLP</td><td><code>model3_nlp_spam.joblib</code></td><td>Unicode TF-IDF + Logistic Regression (English, Hindi &amp; Marathi)</td><td><code>distilbert_spam/</code></td></tr>
+    </tbody>
+  </table>
+  <p><em>Note:</em> Prototype models are trained on seeded synthetic/rule-derived datasets and transparently labeled inside the UI as an internal synthetic holdout benchmark.</p>
+
+  <h2>5. Key Features at a Glance</h2>
+  <div class="grid2">
+    <div class="box">
+      <b>Detection &amp; Investigation</b>
+      <ul>
+        <li><strong>Email &amp; Header Analysis:</strong> SPF/DKIM/DMARC checks, Reply-To mismatch &amp; display-name spoofing.</li>
+        <li><strong>Offline QR Scanning:</strong> File upload, clipboard paste (<code>Ctrl+V</code>), and webcam capture.</li>
+        <li><strong>URL Investigation:</strong> Homoglyph/lookalike detection + counterfactual &ldquo;What-If&rdquo; AI explainer.</li>
+        <li><strong>Batch Ingestion:</strong> Bulk scan CSV files or multiple <code>.eml</code>/image artifacts at once.</li>
+        <li><strong>Auth Anomalies:</strong> Odd hours, new devices, failure streaks, impossible travel (&gt; 900 km/h).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <b>Enterprise SOC Operations (v3)</b>
+      <ul>
+        <li><strong>Attack Graph:</strong> Interactive node-link graph from sender to incident + STIX 2.1 export.</li>
+        <li><strong>SOC Case Management:</strong> Ownership, SLA deadlines (4h/12h/24h/72h), escalation &amp; notes.</li>
+        <li><strong>Evidence Vault:</strong> SHA-256 hashing, integrity verification &amp; chain-of-custody log.</li>
+        <li><strong>Threat Intel &amp; IOC Lists:</strong> Offline TI enrichment + Allowlist/Blocklist overrides.</li>
+        <li><strong>SOAR Automation:</strong> Simulation mode, approval-gated live playbooks &amp; rollback.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>6. Security, Access Control &amp; Demo Accounts</h2>
+  <p>PhishShield includes PBKDF2-SHA256 password hashing, revocable Bearer session tokens, a 5-attempt account lockout policy (HTTP <code>423</code>), security response headers, rate limiting, and immutable audit logs.</p>
+  <table>
+    <thead><tr><th>Username</th><th>Role</th><th>Default Local Password</th></tr></thead>
+    <tbody>
+      <tr><td><code>admin</code></td><td>Administrator (full access)</td><td><code>Admin@FWZero3!</code></td></tr>
+      <tr><td><code>manager</code></td><td>Security Manager (SOAR approvals, audit)</td><td><code>Manager@FWZero3!</code></td></tr>
+      <tr><td><code>analyst</code></td><td>SOC Analyst (investigate, cases, simulate SOAR)</td><td><code>Analyst@FWZero3!</code></td></tr>
+      <tr><td><code>viewer</code></td><td>Read-only Viewer</td><td><code>Viewer@FWZero3!</code></td></tr>
+    </tbody>
+  </table>
+  <p><em>Always override default passwords via <code>backend/.env</code> (see <code>backend/.env.example</code>) before any shared deployment.</em></p>
+
+  <h2>7. How to Run the Project (Windows PowerShell)</h2>
+  <h3>Terminal 1 &mdash; Start Backend (FastAPI)</h3>
+  <pre>cd C:\Projects\Mimi\backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000</pre>
+  <h3>Terminal 2 &mdash; Start Frontend (SOC Web UI)</h3>
+  <pre>cd C:\Projects\Mimi\frontend
+C:\Projects\Mimi\backend\.venv\Scripts\python.exe -m http.server 5500 --bind 127.0.0.1</pre>
+  <h3>Access URLs &amp; Tests</h3>
+  <ul>
+    <li><strong>SOC Dashboard:</strong> <code>http://127.0.0.1:5500</code></li>
+    <li><strong>Interactive API Docs:</strong> <code>http://127.0.0.1:8000/docs</code></li>
+    <li><strong>Health Check:</strong> <code>http://127.0.0.1:8000/health</code></li>
+    <li><strong>Run Automated Tests:</strong> <code>.\.venv\Scripts\python.exe -m pytest -v</code> (in <code>backend/</code>) &mdash; <strong>19 / 19 passing</strong>.</li>
+  </ul>
+
+  <h2>8. Repository Structure</h2>
+  <table>
+    <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><code>backend/app/api/</code></td><td>REST API routers (v1/v2 compatible + <code>/api/v3/*</code> enterprise endpoints)</td></tr>
+      <tr><td><code>backend/app/engines/</code></td><td>3-model phishing ensemble, counterfactual explainer, QR, anomaly &amp; correlation engines</td></tr>
+      <tr><td><code>backend/app/core/</code></td><td>Configuration, offline safety guards, RBAC/security helpers, schemas, SSE event bus</td></tr>
+      <tr><td><code>backend/app/db/</code></td><td>SQLAlchemy ORM models and non-destructive SQLite migrations</td></tr>
+      <tr><td><code>backend/app/plugins/</code></td><td>Extensible built-in detector and SOAR plugins</td></tr>
+      <tr><td><code>backend/tests/</code></td><td>Automated test suites (<code>test_pipeline.py</code>, <code>test_new_features.py</code>, <code>test_v3_enterprise.py</code>)</td></tr>
+      <tr><td><code>frontend/</code></td><td>Redesigned enterprise dark/light SOC dashboard</td></tr>
+      <tr><td><code>flutter_app/</code></td><td>Flutter 3.x cross-platform companion app</td></tr>
+      <tr><td><code>docs/</code></td><td>Architecture docs, demo script, v3 upgrade report, and this PDF report</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    PhishShield 3.0 &bull; Enterprise AI Security Operations Center &bull; Offline-Safe / Inert Analysis Mode
+  </div>
+</body>
+</html>

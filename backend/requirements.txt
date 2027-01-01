@@ -1,0 +1,20 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sqlalchemy>=2.0.30
+pydantic>=2.7.0
+python-multipart>=0.0.9
+scikit-learn>=1.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+joblib>=1.4.0
+opencv-python>=4.9.0
+pyzbar>=0.1.9
+qrcode[pil]>=7.4.2
+pillow>=10.3.0
+httpx>=0.27.0
+pytest>=8.2.0
+
+# Optional drop-in runtimes if you supply original Kaggle trained weights:
+# tensorflow>=2.16.0          # for Model 1 (url.h5) / Model 2 Keras weights
+# torch>=2.2.0                # already common; for PyTorch/DistilBERT
+# transformers>=4.41.0        # for Model 3 (distilbert-base-uncased ./best_model)

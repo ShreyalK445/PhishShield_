@@ -1,0 +1,136 @@
+"""JSON & printable SOC-styled HTML incident report exporter."""
+from __future__ import annotations
+
+import html
+from typing import Any, Dict
+
+
+def render_incident_html(inc: Dict[str, Any]) -> str:
+    sev = inc.get("severity", "HIGH")
+    sev_color = {
+        "CRITICAL": "#EF4444",
+        "HIGH": "#F59E0B",
+        "MEDIUM": "#00E5FF",
+        "LOW": "#10B981",
+    }.get(sev, "#00E5FF")
+
+    timeline_rows = ""
+    for ev in inc.get("timeline", []):
+        timeline_rows += f"""
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-body">
+            <div class="t-meta">{html.escape(ev.get('timestamp',''))} · {html.escape(ev.get('source_engine',''))}</div>
+            <div class="t-title">{html.escape(ev.get('title',''))}</div>
+            <div class="t-desc">{html.escape(ev.get('description',''))}</div>
+          </div>
+        </div>"""
+
+    alert_rows = ""
+    for a in inc.get("child_alerts", []):
+        alert_rows += f"""
+        <tr>
+          <td>{html.escape(a.get('alert_type',''))}</td>
+          <td>{html.escape(a.get('title',''))}</td>
+          <td>{html.escape(a.get('severity',''))}</td>
+          <td>{float(a.get('risk_score',0))*100:.1f}%</td>
+          <td>{html.escape(a.get('explanation',''))}</td>
+        </tr>"""
+
+    ev_rows = ""
+    for e in inc.get("evidence", [])[:12]:
+        ev_rows += f"<li><strong>{html.escape(e.get('label',''))}</strong> <span class='muted'>[{html.escape(e.get('source',''))}]</span></li>"
+
+    safety = inc.get("safety") or {}
+    badge = html.escape(safety.get("badge", "INERT — not visited"))
+    defanged = html.escape(safety.get("defanged_url", "N/A"))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PhishShield Report — {html.escape(inc.get('incident_code',''))}</title>
+<style>
+  body {{ background:#0B0F14; color:#E6EDF3; font-family:'Inter',Segoe UI,Arial,sans-serif; margin:0; padding:32px; }}
+  .wrap {{ max-width:920px; margin:0 auto; background:#111821; border:1px solid #1F2A37; border-radius:16px; padding:28px; }}
+  .top {{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; border-bottom:1px solid #1F2A37; padding-bottom:16px; }}
+  .code {{ font-family:Consolas,monospace; color:#00E5FF; font-size:13px; }}
+  h1 {{ margin:6px 0; font-size:22px; }}
+  .badge {{ background:{sev_color}22; color:{sev_color}; border:1px solid {sev_color}; padding:6px 12px; border-radius:999px; font-weight:700; font-size:12px; }}
+  .banner {{ margin:18px 0; padding:12px 16px; background:#00E5FF14; border:1px solid #00E5FF55; border-radius:10px; font-size:14px; }}
+  .safety {{ display:inline-block; padding:4px 10px; background:#10B98122; border:1px solid #10B981; color:#10B981; border-radius:6px; font-family:Consolas,monospace; font-size:12px; }}
+  h2 {{ margin-top:26px; font-size:15px; text-transform:uppercase; letter-spacing:0.08em; color:#9CA3AF; }}
+  .t-item {{ display:flex; gap:12px; padding:10px 0; border-left:2px solid #00E5FF44; padding-left:16px; position:relative; margin-left:6px; }}
+  .t-dot {{ width:10px; height:10px; border-radius:50%; background:#00E5FF; position:absolute; left:-6px; top:16px; }}
+  .t-meta {{ font-size:12px; color:#9CA3AF; font-family:Consolas,monospace; }}
+  .t-title {{ font-weight:600; margin:2px 0; }}
+  .t-desc {{ font-size:13px; color:#CBD5E1; }}
+  table {{ width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }}
+  th, td {{ border-bottom:1px solid #1F2A37; padding:8px; text-align:left; vertical-align:top; }}
+  th {{ color:#9CA3AF; font-weight:600; }}
+  .muted {{ color:#9CA3AF; font-size:12px; }}
+  .mono {{ font-family:Consolas,monospace; word-break:break-all; }}
+  @media print {{ body {{ background:#fff; color:#111; }} .wrap {{ border:1px solid #ccc; background:#fff; }} }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="code">PHISHSHIELD · {html.escape(inc.get('incident_code',''))}</div>
+      <h1>{html.escape(inc.get('title',''))}</h1>
+      <div class="muted">Entity: <span class="mono">{html.escape(inc.get('entity',''))}</span> · Risk Score: {float(inc.get('risk_score',0))*100:.1f}% · Status: {html.escape(inc.get('status','OPEN'))}</div>
+    </div>
+    <div class="badge">{html.escape(sev)}</div>
+  </div>
+  <div class="banner">
+    <strong>{inc.get('consolidated_alert_count', 1)} alerts consolidated into 1 incident.</strong>
+    &nbsp; <span class="safety">{badge}</span>
+  </div>
+  <p>{html.escape(inc.get('summary_narrative',''))}</p>
+  <p class="muted">Defanged destination: <span class="mono">{defanged}</span></p>
+  <h2>Unified Incident Timeline</h2>
+  {timeline_rows}
+  <h2>Consolidated Child Alerts</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Title</th><th>Severity</th><th>Risk</th><th>Explanation</th></tr></thead>
+    <tbody>{alert_rows}</tbody>
+  </table>
+  <h2>Evidence Signals</h2>
+  <ul>{ev_rows}</ul>
+  <p class="muted" style="margin-top:24px;">Generated by PhishShield (FZ-1 prototype). All suspicious URLs were analyzed strictly as inert strings without outbound network requests.</p>
+</div>
+</body>
+</html>"""
+
+
+def render_incident_markdown(inc: Dict[str, Any]) -> str:
+    """Render an incident report as clean Markdown for SOC ticketing/docs."""
+    lines = [
+        f"# Incident Report: {inc.get('incident_code', '')}",
+        "",
+        f"- **Title:** {inc.get('title', '')}",
+        f"- **Entity:** `{inc.get('entity', '')}`",
+        f"- **Severity:** {inc.get('severity', 'HIGH')}",
+        f"- **Risk Score:** {float(inc.get('risk_score', 0)) * 100:.1f}%",
+        f"- **Status:** {inc.get('status', 'OPEN')}",
+        f"- **Consolidated Alerts:** {inc.get('consolidated_alert_count', 1)}",
+        f"- **Safety:** {(inc.get('safety') or {}).get('badge', 'INERT — not visited')}",
+        "",
+        "## Executive Narrative",
+        inc.get("summary_narrative", ""),
+        "",
+        "## Chronological Timeline",
+    ]
+    for ev in inc.get("timeline", []):
+        lines.append(f"- **{ev.get('timestamp', '')}** [{ev.get('source_engine', '')}] — **{ev.get('title', '')}**: {ev.get('description', '')}")
+
+    lines.extend(["", "## Consolidated Child Alerts"])
+    for a in inc.get("child_alerts", []):
+        lines.append(f"- `{a.get('severity', '')}` ({float(a.get('risk_score', 0)) * 100:.1f}%) **{a.get('title', '')}** — {a.get('explanation', '')}")
+
+    lines.extend(["", "## Evidence Signals"])
+    for e in inc.get("evidence", [])[:15]:
+        lines.append(f"- **{e.get('label', '')}** (`{e.get('source', '')}`)")
+
+    return "\n".join(lines) + "\n"

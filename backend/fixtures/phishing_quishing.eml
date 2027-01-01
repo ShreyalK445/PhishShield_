@@ -1,0 +1,49 @@
+Subject: URGENT: Mandatory MFA Re-Enrollment Required Within 24 Hours
+From: IT Security Helpdesk <security-alert@corp-verify-portal.tk>
+To: aarav.sharma@corp.local
+Date:
+Message-ID: <fz-demo-quish-001@corp-verify-portal.tk>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8595924561901077267=="
+
+--===============8595924561901077267==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Aarav,
+
+URGENT! Your corporate Office365 account has been temporarily flagged for MFA=
+ expiry.
+Action required within 24 hours to prevent account suspension.
+
+Scan the attached QR code below with your mobile camera to verify your passwo=
+rd and confirm your identity.
+
+If the QR code does not load, open: http://fz-short.local/mfa-reset-91
+
+=E2=80=94 IT Security Operations (Automated Notice)
+
+--===============8595924561901077267==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="mfa_qr_verify.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADMElEQVR4nO1cbY6jMAy1AYmfIM0B
+ehS4wZ5pjrQ3gKP0ACuVn5VAHtlxgGp3pTJFQ9u894OmBGuCa/njORkW2ow+2y5DBCEHFOGAIhxQ
+hAOKcEARDijilRTBjoKIBmZuaWJuh4Ko54K41XuG9pDlbQSEHlEEiYIa+7jkeiGSrhrDRLynl/m5
+Dip3vLMiBncAzCfR8iMX5npiu9gD7kEOWt4mQGhfRQz2w6sdDOV/SlOoPCFFSKf+oKVcI8SVpatE
+PHt4huXdBQg9oojCPyt1BwMRNZeapW+ZxEIHVVMhOrF2F1D5+2eWDvUMl39d4gPILBPxETJ/N39A
+pLVGf7pyGN16iKd/pwxCD/sIERk1YFgeEZ1Cs0xYzUlegqL6TIKPuOi4MsbBbMNZiPCI0hM2C4tI
+z0eQJhNWcBhXFaKGzoKhSo3FLkU+T+YKLHvQmtOMISaVgdQ+ZnkbAaGdag2xFEKdgmcUYfQ3sw0W
+O4moIaFpsQ4dagIWP4IxqFnAIlKxiO725iq9DFYSywxYRDpRI58dRawrQtSItrE8gqiRglAjmk8O
+BcknlzF0WCq5NL6qURsehyxvGyC0R9SoIhFleyFWWeRMWIWUEz7i3W2Pllgh88aYUHOGgHETNWAR
+Ce2YKZWAuOpeOg5bZKRbCIjYJj9seZsAoccVId1iAhocet1I1RthZQis1fwVKn9jRRR25fBzV0JM
+w4dwc2ai5lwK01AT9fUffWRugT75O2UQ2qPTla9bWwth5RTmTT8UnOU7214RBxNL/+vKZhJM1UU3
+5uejEE3qGSxg5ONrvFMGoZ32UDWxqxX2QugWy6XTFbdLwEckYXvipMSyP8Ju6zGecE+NBr3P1/xx
+v5lZBmhcsFSyzT2V7G1q+BjXpceTv1MGoV3PdEWEaaep1q0PZJaJneliZurrSEnpiHq9p6QE+hoJ
+CjVWaZ7VQKy5cS7VLfjo+OXdAwjtfKZriq5AmW1WH2FnefS8+J5/6S5A6PgzXRRHSkUwNb/rwFGI
+xY+fXl4GoaPPdImVoDYRDmgYU2lkJnbnJ2GwjP9M9hK/UwahACjCAUU4oAgHFOGAIhw/l1l+AQ+j
+hQ/oXOFwAAAAAElFTkSuQmCC
+
+--===============8595924561901077267==--

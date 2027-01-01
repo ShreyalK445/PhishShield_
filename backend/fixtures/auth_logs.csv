@@ -1,0 +1,11 @@
+timestamp,user,action,status,src_ip,country,city,lat,lon,device,user_agent,failure_streak,baseline_work_start,baseline_work_end,baseline_country,baseline_city,baseline_device
+2026-12-29T09:18:00,aarav.sharma@corp.local,login,success,103.21.44.12,IN,Pune,18.5204,73.8567,Windows-Chrome,Mozilla/5.0,0,9,19,IN,Pune,Windows-Chrome
+2026-12-29T14:05:00,aarav.sharma@corp.local,vpn_auth,success,103.21.44.12,IN,Pune,18.5204,73.8567,Windows-Chrome,Mozilla/5.0,0,9,19,IN,Pune,Windows-Chrome
+2026-12-30T09:22:00,aarav.sharma@corp.local,login,success,103.21.44.12,IN,Pune,18.5204,73.8567,Windows-Chrome,Mozilla/5.0,0,9,19,IN,Pune,Windows-Chrome
+2026-12-30T09:45:00,priya.kulkarni@corp.local,login,success,103.21.44.38,IN,Mumbai,19.076,72.8777,MacBook-Safari,Mozilla/5.0,0,9,19,IN,Mumbai,MacBook-Safari
+2026-12-30T13:10:00,priya.kulkarni@corp.local,sso_token,success,103.21.44.38,IN,Mumbai,19.076,72.8777,MacBook-Safari,Mozilla/5.0,0,9,19,IN,Mumbai,MacBook-Safari
+2026-12-30T10:12:00,rohan.desai@corp.local,login,success,103.21.44.91,IN,Pune,18.5204,73.8567,Linux-Firefox,Mozilla/5.0,0,9,19,IN,Pune,Linux-Firefox
+2026-12-30T16:40:00,rohan.desai@corp.local,login,success,103.21.44.91,IN,Pune,18.5204,73.8567,Linux-Firefox,Mozilla/5.0,0,9,19,IN,Pune,Linux-Firefox
+2026-12-30T10:48:00,aarav.sharma@corp.local,login,success,185.220.101.47,DE,Frankfurt,50.1109,8.6821,Linux-TorBrowser,Mozilla/5.0 (X11; Linux),0,9,19,IN,Pune,Windows-Chrome
+2026-12-31T02:14:00,aarav.sharma@corp.local,login,failed,185.220.101.52,DE,Frankfurt,50.1109,8.6821,Unknown-CLI,curl/8.4.0,6,9,19,IN,Pune,Windows-Chrome
+2026-12-30T23:35:00,priya.kulkarni@corp.local,login,success,194.165.16.11,NL,Amsterdam,52.3676,4.9041,Android-WebView,Mozilla/5.0,0,9,19,IN,Mumbai,MacBook-Safari

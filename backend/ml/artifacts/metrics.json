@@ -1,0 +1,80 @@
+{
+  "benchmark_label": "Internal Synthetic Benchmark (20% stratified holdout)",
+  "is_organizer_test_set": false,
+  "trained_at": "2026-12-30T11:15:29+00:00",
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "fpr": 0.0,
+  "roc_auc": 1.0,
+  "confusion_matrix": [
+    [
+      52,
+      0
+    ],
+    [
+      0,
+      156
+    ]
+  ],
+  "correlation_accuracy": 1.0,
+  "correlation_scenarios_tested": 6,
+  "models": {
+    "model_1_url_mlp": {
+      "precision": 0.9936,
+      "recall": 1.0,
+      "f1": 0.9968,
+      "fpr": 0.0192,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          51,
+          1
+        ],
+        [
+          0,
+          156
+        ]
+      ]
+    },
+    "model_2_qr_4class": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          52,
+          0
+        ],
+        [
+          0,
+          156
+        ]
+      ],
+      "multiclass_f1_macro": 1.0
+    },
+    "model_3_nlp_spam": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          39,
+          0
+        ],
+        [
+          0,
+          37
+        ]
+      ]
+    }
+  },
+  "dataset_sizes": {
+    "urls": 1040,
+    "messages": 378
+  }
+}
